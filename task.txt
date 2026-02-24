@@ -1,0 +1,547 @@
+                                  MongoDB Task
+                                  ~~~~~~~~~~~~
+
+STEP 1: Create Database
+
+use zen_class_db
+
+STEP 2: Create Collections
+
+db.createCollection("users");
+db.createCollection("codekata");
+db.createCollection("attendance");
+db.createCollection("topics");
+db.createCollection("tasks");
+db.createCollection("company_drives");
+db.createCollection("mentors");
+
+
+STEP 3: Sample Data
+
+users:
+
+db.users.insertMany([
+{
+    _id: 1,
+    name: "magesh",
+    email: "magesh@gmail.com",
+    batch: "B1"
+},
+{
+    _id: 2,
+    name: "santhi",
+    email: "santhi@gmail.com",
+    batch: "B1"
+},
+{
+  _id: 3,
+  name: 'Jai',
+  email: 'jai@gmail.com',
+  batch: 'B1'
+},
+{
+  _id: 4,
+  name: 'malini',
+  email: 'malini@gmail.com',
+  batch: 'B1'
+}
+])
+
+
+Output:
+
+{
+    _id: 1,
+    name: "magesh",
+    email: "magesh@gmail.com",
+    batch: "B1"
+},
+{
+    _id: 2,
+    name: "santhi",
+    email: "santhi@gmail.com",
+    batch: "B1"
+},
+{
+  _id: 3,
+  name: 'Jai',
+  email: 'jai@gmail.com',
+  batch: 'B1'
+},
+{
+  _id: 4,
+  name: 'malini',
+  email: 'malini@gmail.com',
+  batch: 'B1'
+}
+
+
+codekata:
+
+
+db.codekata.insertMany([
+{
+    user_id: 1,
+    problems_solved: 130
+},
+{
+    user_id: 2,
+    problems_solved: 60
+}
+])
+
+
+Output:
+
+{
+  "_id": {
+    "$oid": "6998823320a81feec7c5b7fc"
+  },
+  "user_id": 1,
+  "problems_solved": 130
+}
+{
+  "_id": {
+    "$oid": "6998823320a81feec7c5b7fd"
+  },
+  "user_id": 2,
+  "problems_solved": 60
+}
+
+attendance:
+
+
+db.attendance.insertMany([
+{
+    user_id: 1,
+    date: new Date("2020-10-17"),
+    status: "Present"
+},
+{
+    user_id: 2,
+    date: new Date("2020-10-20"),
+    status: "Absent"
+}
+])
+
+output:
+
+
+{
+  "_id": {
+    "$oid": "6998825720a81feec7c5b7fe"
+  },
+  "user_id": 1,
+  "date": {
+    "$date": "2020-10-16T00:00:00.000Z"
+  },
+  "status": "Present"
+}
+{
+  "_id": {
+    "$oid": "6998825720a81feec7c5b7ff"
+  },
+  "user_id": 2,
+  "date": {
+    "$date": "2020-10-20T00:00:00.000Z"
+  },
+  "status": "Absent"
+}
+
+
+
+topics:
+
+
+db.topics.insertMany([
+{
+    topic_name: "HTML",
+    date: new Date("2020-10-10")
+},
+{
+    topic_name: "React",
+    date: new Date("2020-09-25")
+}
+])
+
+
+Output:
+
+{
+  "_id": {
+    "$oid": "6998827520a81feec7c5b800"
+  },
+  "topic_name": "MongoDB",
+  "date": {
+    "$date": "2020-10-10T00:00:00.000Z"
+  }
+}
+{
+  "_id": {
+    "$oid": "6998827520a81feec7c5b801"
+  },
+  "topic_name": "React",
+  "date": {
+    "$date": "2020-09-25T00:00:00.000Z"
+  }
+}
+
+
+tasks:
+
+
+db.tasks.insertMany([
+{
+    task_name: "MongoDB Task",
+    date: new Date("2020-10-18"),
+    user_id: 1,
+    submitted: true
+},
+{
+    task_name: "MongoDB Task",
+    date: new Date("2020-10-18"),
+    user_id: 2,
+    submitted: false
+}
+])
+
+output:
+
+{
+  "_id": {
+    "$oid": "69988a8120a81feec7c5b808"
+  },
+  "task_name": "MongoDB Task",
+  "date": {
+    "$date": "2020-10-18T00:00:00.000Z"
+  },
+  "user_id": 1,
+  "submitted": true
+}
+
+{
+  "_id": {
+    "$oid": "69988a8120a81feec7c5b809"
+  },
+  "task_name": "MongoDB Task",
+  "date": {
+    "$date": "2020-10-18T00:00:00.000Z"
+  },
+  "user_id": 2,
+  "submitted": false
+}
+
+
+
+company_drives:
+
+
+db.company_drives.insertMany([
+{
+    company_name: "Zoho",
+    drive_date: new Date("2020-10-20"),
+    appeared_students: [1,2]
+},
+{
+    company_name: "TCS",
+    drive_date: new Date("2020-11-05"),
+    appeared_students: [3]
+}
+])
+
+
+Output:
+{
+  "_id": {
+    "$oid": "6998828a20a81feec7c5b804"
+  },
+  "company_name": "Zoho",
+  "drive_date": {
+    "$date": "2020-10-20T00:00:00.000Z"
+  },
+  "appeared_students": [1, 2]
+}
+
+{
+  "_id": {
+    "$oid": "6998828a20a81feec7c5b805"
+  },
+  "company_name": "TCS",
+  "drive_date": {
+    "$date": "2020-11-05T00:00:00.000Z"
+  },
+  "appeared_students": [3]
+ }
+
+
+mentors:
+========
+
+db.mentors.insertMany([
+{
+    mentor_name: "Rohit",
+    mentees: [1,2]
+},
+{
+    mentor_name: "Thiru",
+    mentees: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
+}
+])
+
+Output:
+
+{
+  "_id": {
+    "$oid": "6998829a20a81feec7c5b806"
+  },
+  "mentor_name": "Rohit",
+  "mentees": [1, 2]
+}
+{
+  "_id": {
+    "$oid": "69988a5620a81feec7c5b807"
+  },
+  "mentor_name": "Thiru",
+  "mentees": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+}
+
+
+
+1. Find all the topics and tasks which are thought in the month of October
+
+db.topics.find({
+    date: {
+        $gte: new Date("2020-10-01"),
+        $lte: new Date("2020-10-31")
+    }
+})
+
+db.tasks.find({
+    date: {
+        $gte: new Date("2020-10-01"),
+        $lte: new Date("2020-10-31")
+    }
+})
+
+Output:
+
+{
+  _id: ObjectId('6998827520a81feec7c5b800'),
+  topic_name: 'MongoDB',
+  date: 2020-10-10T00:00:00.000Z
+}
+
+{
+  _id: ObjectId('69988a8120a81feec7c5b808'),
+  task_name: 'MongoDB Task',
+  date: 2020-10-18T00:00:00.000Z,
+  user_id: 1,
+  submitted: true
+}
+
+{
+  _id: ObjectId('69988a8120a81feec7c5b809'),
+  task_name: 'MongoDB Task',
+  date: 2020-10-18T00:00:00.000Z,
+  user_id: 2,
+  submitted: false
+}
+
+
+
+2. Find company drives between 15-Oct-2020 and 31-Oct-2020
+
+
+db.company_drives.find({
+    drive_date: {
+        $gte: new Date("2020-10-15"),
+        $lte: new Date("2020-10-31")
+    }
+})
+
+Output:
+
+{
+  _id: ObjectId('6998828a20a81feec7c5b804'),
+  company_name: 'zoho',
+  drive_date: 2020-10-20T00:00:00.000Z,
+  appeared_students: [
+    1,
+    2
+  ]
+}
+
+
+3. Find company drives and students who appeared
+
+db.company_drives.aggregate([
+{
+    $lookup: {
+        from: "users",
+        localField: "appeared_students",
+        foreignField: "_id",
+        as: "students"
+    }
+}
+])
+
+
+Output:
+
+{
+  _id: ObjectId('6998828a20a81feec7c5b804'),
+  company_name: 'zoho',
+  drive_date: 2020-10-20T00:00:00.000Z,
+  appeared_students: [1, 2],
+  students: [
+  
+{
+    _id: 2,
+    name: "santhi",
+    email: "santhi@gmail.com",
+    batch: "B1"
+},
+  {
+    _id: 1,
+    name: "magesh",
+    email: "magesh@gmail.com",
+    batch: "B1"
+}
+  ]
+}
+
+{
+  _id: ObjectId('6998828a20a81feec7c5b805'),
+  company_name: 'TCS',
+  drive_date: 2020-11-05T00:00:00.000Z,
+  appeared_students: 3,
+  students: [
+  {
+  _id: 3,
+  name: 'Jai',
+  email: 'jai@gmail.com',
+  batch: 'B1'
+}
+  ]
+}
+
+
+4. Find the number of problems solved by the user in codekata
+
+db.codekata.aggregate([
+{
+    $lookup: {
+        from: "users",
+        localField: "user_id",
+        foreignField: "_id",
+        as: "user_details"
+    }
+}
+])
+
+Output:
+
+{
+  _id: ObjectId('6998823320a81feec7c5b7fc'),
+  user_id: 1,
+  problems_solved: 130,
+  user_details: [
+     {
+    _id: 1,
+    name: "magesh",
+    email: "magesh@gmail.com",
+    batch: "B1"
+}
+  ]
+}
+{
+  _id: ObjectId('6998823320a81feec7c5b7fd'),
+  user_id: 2,
+  problems_solved: 60,
+  user_details: [
+    {
+      _id: 2,
+      name: 'santhi',
+      email: 'santhi@gmail.com',
+      batch: 'B1'
+    }
+  ]
+}
+
+5. Find all the mentors with who has the mentee's count more than 15
+
+db.mentors.aggregate([
+{
+    $project: {
+        mentor_name: 1,
+        mentee_count: { $size: "$mentees" }
+    }
+},
+{
+    $match: {
+        mentee_count: { $gt: 15 }
+    }
+}
+])
+
+Output:
+
+{
+  _id: ObjectId('69988a5620a81feec7c5b807'),
+  mentor_name: 'thiru',
+  mentee_count: 16
+}
+
+
+
+6. Find the number of users who are absent and task is not submitted between 15 oct-2020 and 31-oct-2020
+
+db.attendance.aggregate([
+{
+    $match: {
+        date: {
+            $gte: new Date("2020-10-15"),
+            $lte: new Date("2020-10-31")
+        },
+        status: "Absent"
+    }
+},
+{
+    $lookup: {
+        from: "tasks",
+        localField: "user_id",
+        foreignField: "user_id",
+        as: "task_info"
+    }
+},
+{
+    $unwind: "$task_info"
+},
+{
+    $match: {
+        "task_info.submitted": false,
+        "task_info.date": {
+            $gte: new Date("2020-10-15"),
+            $lte: new Date("2020-10-31")
+        }
+    }
+},
+{
+    $count: "absent_and_not_submitted"
+}
+])
+
+
+Output:
+
+
+{
+  absent_and_not_submitted: 1
+}
+
+
+
+
+
+
+
